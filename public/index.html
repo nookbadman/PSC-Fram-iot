@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0076d6">
+    <title>PSC Farm | ภาพรวม</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=20261202-brand">
+    <link rel="apple-touch-icon" href="/assets/logo.svg?v=20261202-brand">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css?v=20261217-ai-cmd">
+    <script>
+      window.pscSpa = function pscSpa() {
+        const mapPath = (pathname) => {
+          const p = (pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+          if (p === "/" || p === "/index.html") return "dashboard";
+          if (p === "/users" || p === "/users.html") return "users";
+          if (p === "/logs" || p === "/logs.html") return "logs";
+          if (p === "/settings" || p === "/settings.html") return "settings";
+          if (p === "/login" || p === "/login.html") return "login";
+          return "dashboard";
+        };
+        const hasToken = () => {
+          try { return Boolean(sessionStorage.getItem("pscFarmGoogleIdToken")); }
+          catch { return false; }
+        };
+        const readIsAdmin = () => {
+          try {
+            const u = JSON.parse(sessionStorage.getItem("pscFarmUser") || "null");
+            return Boolean(u && (u.role === "admin" || u.role === "temp_admin"));
+          } catch { return false; }
+        };
+        return {
+          page: hasToken() ? mapPath(location.pathname) : "login",
+          isAdmin: readIsAdmin(),
+          init() {
+            if (window.__pscSpaRoute) {
+              if (typeof window.__pscSpaRoute.page === "string") this.page = window.__pscSpaRoute.page;
+              if (typeof window.__pscSpaRoute.isAdmin === "boolean") this.isAdmin = window.__pscSpaRoute.isAdmin;
+            }
+            window.addEventListener("spa:route", (e) => {
+              if (e && e.detail) {
+                if (typeof e.detail.page === "string") this.page = e.detail.page;
+                if (typeof e.detail.isAdmin === "boolean") this.isAdmin = e.detail.isAdmin;
+              }
+            });
+          }
+        };
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script type="module">
+      import init, { boot_app } from "/pkg/psc_farm_frontend.js?v=20261217-ai-cmd";
+      init().then(() => boot_app());
+    </script>
+  </head>
+  <body x-data="pscSpa()" :class="page === 'dashboard' ? 'dashboard-page' : (page === 'login' ? 'login-page' : '')">
+    <header class="site-header" data-shell-header x-show="page !== 'login'" x-cloak>
+      <div class="site-header-inner">
+        <a class="brand-lockup" href="/" data-nav="dashboard" aria-label="หน้าแรก PSC Farm">
+          <img src="/assets/site-logo.svg?v=20261202-site-logo" alt="PSC Farm" class="brand-logo">
+        </a>
+        <nav class="primary-nav" aria-label="เมนูหลัก">
+          <a href="/" data-nav="dashboard"><span class="material-symbols-outlined nav-icon" aria-hidden="true">dashboard</span><span>ภาพรวม</span></a>
+          <a href="/users" data-nav="users" data-admin-link x-show="isAdmin" x-cloak><span class="material-symbols-outlined nav-icon" aria-hidden="true">group</span><span>ผู้ใช้งาน</span></a>
+          <a href="/logs" data-nav="logs"><span class="material-symbols-outlined nav-icon" aria-hidden="true">history</span><span>ประวัติ</span></a>
+          <a href="/settings" data-nav="settings"><span class="material-symbols-outlined nav-icon" aria-hidden="true">tune</span><span>ตั้งค่า</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- View 1: Dashboard -->
+    <main class="dashboard-layout" data-view="dashboard" x-show="page === 'dashboard'" x-cloak>
+      <div class="layout-alert">
+        <section id="overview" class="hero-card" data-state="offline" aria-labelledby="farm-status-title">
+          <div class="hero-main-container">
+            <div class="hero-identity">
+              <div class="hero-copy">
+                <h1 id="farm-status-title" class="visually-hidden">PSC Farm — ภาพรวมโรงเรือนอัจฉริยะ</h1>
+                <p class="hero-description" data-field="message" aria-live="polite">กำลังวิเคราะห์สถานะโรงเรือนด้วย AI...</p>
+                <div class="hero-meta-row">
+                  <span class="hero-meta-item">
+                    <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                    <span><span data-field="updated-prefix">เชื่อมต่อล่าสุด:</span> <strong class="hero-updated-value"><time data-field="updated">ยังไม่มีข้อมูล</time> <span class="hero-absolute-time" data-field="updated-absolute" hidden></span></strong></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-status-pill" role="status" aria-live="polite">
+              <span class="material-symbols-outlined hero-status-icon" data-field="status-icon" aria-hidden="true">cloud_off</span>
+              <span class="hero-status-label" data-field="status-text">ไม่พบการเชื่อมต่อ</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="layout-actuator">
+        <section class="relay-card" aria-labelledby="relay-title">
+          <div class="relay-intro">
+            <h2 id="relay-title">ควบคุมอุปกรณ์</h2>
+            <button class="button-ai-cmd" type="button" data-action="open-ai-command">
+              <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+              <span>สั่งด้วยภาษาคน (AI)</span>
+            </button>
+          </div>
+          <div class="relay-controls">
+            <div class="relay-unit" data-relay-unit="relay1" data-state="unknown">
+              <div class="relay-unit-copy">
+                <div class="relay-unit-title">
+                  <span class="relay-icon-box" aria-hidden="true"><img src="/assets/pump.svg" alt="" class="relay-icon"></span>
+                  <strong>ปั๊มน้ำ</strong>
+                </div>
+                <span class="relay-state" data-relay-state="relay1" role="status" aria-live="polite">ยังไม่ทราบสถานะปั๊ม</span>
+                <span class="relay-plan-badge" data-relay-plan hidden></span>
+              </div>
+              <div class="relay-switch-group" role="group" aria-label="สวิตช์เปิด-ปิดปั๊มน้ำ">
+                <button class="relay-action-btn relay-action-off" type="button" data-relay-id="relay1" data-relay-action="0" aria-pressed="false" disabled>
+                  <span class="material-symbols-outlined" aria-hidden="true">power_settings_new</span>
+                  <span>ปิด</span>
+                </button>
+                <button class="relay-action-btn relay-action-on" type="button" data-relay-id="relay1" data-relay-action="1" aria-pressed="false" disabled>
+                  <span class="material-symbols-outlined" aria-hidden="true">water_drop</span>
+                  <span>เปิด</span>
+                  <span class="material-symbols-outlined relay-lock-icon" data-toggle-lock aria-hidden="true" hidden>lock</span>
+                </button>
+              </div>
+              <p class="relay-safety" data-relay-help="relay1" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pop-up Modal: Natural Language to Action (AI Command) -->
+        <div class="ai-modal-backdrop" data-ai-modal hidden>
+          <section class="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+            <header class="ai-modal-header">
+              <div class="ai-modal-title-wrap">
+                <span class="material-symbols-outlined ai-modal-icon" aria-hidden="true">auto_awesome</span>
+                <div>
+                  <h3 id="ai-modal-title">สั่งงานด้วยภาษาคน (AI)</h3>
+                  <p class="ai-modal-subtitle">พิมพ์คำสั่งภาษาไทย AI จะแปลงเป็นคำสั่งควบคุมปั๊มน้ำให้ทันที</p>
+                </div>
+              </div>
+              <button class="ai-modal-close" type="button" data-action="close-ai-command" aria-label="ปิดหน้าต่าง">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+              </button>
+            </header>
+
+            <div class="ai-modal-examples" role="group" aria-label="ตัวอย่างคำสั่ง">
+              <button type="button" class="ai-example-chip" data-ai-example="เปิดปั๊มเลย">เปิดปั๊มเลย</button>
+              <button type="button" class="ai-example-chip" data-ai-example="เปิดน้ำ 10 นาทีแล้วปิด">เปิดน้ำ 10 นาทีแล้วปิด</button>
+              <button type="button" class="ai-example-chip" data-ai-example="ตั้งออโต้ เปิด 20 พัก 10">ตั้งออโต้ เปิด 20 พัก 10</button>
+              <button type="button" class="ai-example-chip" data-ai-example="ปิดปั๊มด่วน">ปิดปั๊มด่วน</button>
+              <button type="button" class="ai-example-chip" data-ai-example="ปิดระบบออโต้">ปิดระบบออโต้</button>
+            </div>
+
+            <form class="ai-command-form" data-ai-command-form>
+              <label class="visually-hidden" for="ai-command-input">พิมพ์คำสั่งควบคุมปั๊มน้ำ</label>
+              <input id="ai-command-input" class="ai-command-input" type="text" data-ai-command-input placeholder="เช่น เปิดปั๊มน้ำ 15 นาที หรือ ตั้งออโต้ เปิด 20 พัก 10" maxlength="300" autocomplete="off" required>
+              <button class="button-primary ai-command-submit" type="submit" data-ai-command-submit>
+                <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                <span>ส่งคำสั่ง</span>
+              </button>
+            </form>
+
+            <p class="ai-command-status" data-ai-command-status role="status" aria-live="polite"></p>
+            <pre class="ai-json-preview" data-ai-command-json hidden></pre>
+          </section>
+        </div>
+      </div>
+
+      <section class="layout-telemetry" aria-labelledby="telemetry-heading">
+        <div class="section-heading">
+          <h2 id="telemetry-heading">ค่าต่างๆ</h2>
+          <span class="update-label"><span class="indicator-dot" data-online="false"></span><span data-telemetry-label>รอข้อมูลจากอุปกรณ์</span></span>
+        </div>
+        <div class="telemetry-grid">
+          <div data-sensor-host data-sensor-key="ph" data-label="ค่า pH น้ำ" data-unit="pH" data-note="ค่าความเป็นกรด-ด่าง">
+            <article class="sensor-card" data-state="offline">
+              <h3 class="sensor-label" data-field="label">ค่า pH น้ำ</h3>
+              <div class="sensor-reading">
+                <strong class="sensor-value" data-field="value">--</strong>
+                <span class="sensor-unit" data-field="unit">pH</span>
+              </div>
+              <div class="sensor-status-line" data-field="status-line" aria-live="polite">
+                <span class="material-symbols-outlined sensor-status-icon" data-field="status-icon" aria-hidden="true">sensors_off</span>
+                <span class="sensor-status-text" data-field="status">ไม่พบข้อมูล</span>
+              </div>
+              <p class="sensor-note" data-field="note">ค่าความเป็นกรด-ด่าง</p>
+            </article>
+          </div>
+
+          <div data-sensor-host data-sensor-key="tds" data-label="ธาตุอาหาร (TDS)" data-unit="ppm" data-note="สารละลายธาตุอาหาร">
+            <article class="sensor-card" data-state="offline">
+              <h3 class="sensor-label" data-field="label">ธาตุอาหาร (TDS)</h3>
+              <div class="sensor-reading">
+                <strong class="sensor-value" data-field="value">--</strong>
+                <span class="sensor-unit" data-field="unit">ppm</span>
+              </div>
+              <div class="sensor-status-line" data-field="status-line" aria-live="polite">
+                <span class="material-symbols-outlined sensor-status-icon" data-field="status-icon" aria-hidden="true">sensors_off</span>
+                <span class="sensor-status-text" data-field="status">ไม่พบข้อมูล</span>
+              </div>
+              <p class="sensor-note" data-field="note">สารละลายธาตุอาหาร</p>
+            </article>
+          </div>
+
+          <div data-sensor-host data-sensor-key="temp" data-label="อุณหภูมิอากาศ" data-unit="°C" data-note="อุณหภูมิภายในโรงเรือน">
+            <article class="sensor-card" data-state="offline">
+              <h3 class="sensor-label" data-field="label">อุณหภูมิอากาศ</h3>
+              <div class="sensor-reading">
+                <strong class="sensor-value" data-field="value">--</strong>
+                <span class="sensor-unit" data-field="unit">°C</span>
+              </div>
+              <div class="sensor-status-line" data-field="status-line" aria-live="polite">
+                <span class="material-symbols-outlined sensor-status-icon" data-field="status-icon" aria-hidden="true">sensors_off</span>
+                <span class="sensor-status-text" data-field="status">ไม่พบข้อมูล</span>
+              </div>
+              <p class="sensor-note" data-field="note">อุณหภูมิภายในโรงเรือน</p>
+            </article>
+          </div>
+
+          <div data-sensor-host data-sensor-key="humidity" data-label="ความชื้นอากาศ" data-unit="%" data-note="ความชื้นสัมพัทธ์">
+            <article class="sensor-card" data-state="offline">
+              <h3 class="sensor-label" data-field="label">ความชื้นอากาศ</h3>
+              <div class="sensor-reading">
+                <strong class="sensor-value" data-field="value">--</strong>
+                <span class="sensor-unit" data-field="unit">%</span>
+              </div>
+              <div class="sensor-status-line" data-field="status-line" aria-live="polite">
+                <span class="material-symbols-outlined sensor-status-icon" data-field="status-icon" aria-hidden="true">sensors_off</span>
+                <span class="sensor-status-text" data-field="status">ไม่พบข้อมูล</span>
+              </div>
+              <p class="sensor-note" data-field="note">ความชื้นสัมพัทธ์</p>
+            </article>
+          </div>
+
+          <div data-sensor-host data-sensor-key="water_temp" data-label="อุณหภูมิน้ำ" data-unit="°C" data-note="อุณหภูมิสารละลาย">
+            <article class="sensor-card" data-state="offline">
+              <h3 class="sensor-label" data-field="label">อุณหภูมิน้ำ</h3>
+              <div class="sensor-reading">
+                <strong class="sensor-value" data-field="value">--</strong>
+                <span class="sensor-unit" data-field="unit">°C</span>
+              </div>
+              <div class="sensor-status-line" data-field="status-line" aria-live="polite">
+                <span class="material-symbols-outlined sensor-status-icon" data-field="status-icon" aria-hidden="true">sensors_off</span>
+                <span class="sensor-status-text" data-field="status">ไม่พบข้อมูล</span>
+              </div>
+              <p class="sensor-note" data-field="note">อุณหภูมิสารละลาย</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout-history">
+        <section class="panel" aria-labelledby="history-title">
+          <div class="panel-heading">
+            <h2 id="history-title">แนวโน้มเซนเซอร์</h2>
+            <span class="access-badge" data-status="pending" hidden></span>
+          </div>
+          <div class="history-mobile" data-history-mobile>
+            <div class="history-metrics" role="group" aria-label="เลือกค่าที่ต้องการดู">
+              <button type="button" class="history-metric-chip" data-history-metric="ph" aria-pressed="true">pH</button>
+              <button type="button" class="history-metric-chip" data-history-metric="tds" aria-pressed="false">TDS</button>
+              <button type="button" class="history-metric-chip" data-history-metric="temp" aria-pressed="false">อากาศ °C</button>
+              <button type="button" class="history-metric-chip" data-history-metric="humidity" aria-pressed="false">ความชื้น %</button>
+              <button type="button" class="history-metric-chip" data-history-metric="water_temp" aria-pressed="false">น้ำ °C</button>
+            </div>
+            <p class="history-chart-summary" data-history-summary aria-live="polite">กำลังโหลดข้อมูลย้อนหลัง...</p>
+            <div class="history-chart-wrap">
+              <svg class="history-chart" data-history-chart viewBox="0 0 360 190" role="img" aria-label="กราฟแนวโน้มค่า pH ในช่วง 24 ชั่วโมง"></svg>
+            </div>
+            <p class="history-chart-empty" data-history-empty hidden></p>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>เวลา</th><th>อากาศ °C</th><th>ความชื้น %</th><th>น้ำ °C</th><th>pH</th><th>TDS ppm</th></tr></thead>
+              <tbody data-history-rows><tr><td colspan="6" class="empty-state">—</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- View 2: Users (Admin) -->
+    <main class="page-layout" data-view="users" x-show="page === 'users'" x-cloak>
+      <header class="page-heading"><p class="eyebrow">จัดการสิทธิ์</p><h1>ผู้ใช้งาน</h1><p>จัดการบัญชีและระดับสิทธิ์ของผู้ใช้ระบบ</p></header>
+      <section class="panel" aria-labelledby="users-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">จัดการการเข้าถึง</p><h2 id="users-title">บัญชีผู้ใช้</h2></div>
+          <div class="panel-tools">
+            <label class="search-field"><span class="visually-hidden">ค้นหาผู้ใช้</span><input type="search" data-user-search placeholder="ค้นหาผู้ใช้" autocomplete="off"></label>
+            <span class="access-badge" data-status="pending">รอเชื่อมต่อฐานข้อมูล</span>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ผู้ใช้</th><th>บทบาท</th><th>สถานะ</th><th>สร้างเมื่อ</th><th>จัดการ</th></tr></thead>
+            <tbody data-user-rows><tr><td colspan="5" class="empty-state">กำลังโหลดผู้ใช้งาน</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-pager" data-users-pager aria-label="แบ่งหน้ารายชื่อผู้ใช้"></div>
+      </section>
+    </main>
+
+    <!-- View 3: Logs -->
+    <main class="page-layout" data-view="logs" x-show="page === 'logs'" x-cloak>
+      <header class="page-heading"><p class="eyebrow">บันทึกระบบ</p><h1>ประวัติระบบ</h1><p>รายการเหตุการณ์และคำสั่งควบคุมของฟาร์ม</p></header>
+      <section class="panel" aria-labelledby="activity-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">บันทึกการใช้งาน</p><h2 id="activity-title">กิจกรรมล่าสุด</h2></div>
+        </div>
+        <div class="panel-tools log-tools">
+          <label class="search-field"><span class="visually-hidden">ค้นหากิจกรรม</span><input type="search" data-log-search placeholder="ค้นหากิจกรรม" autocomplete="off"></label>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table data-table-log">
+            <thead><tr><th>ประเภท</th><th>กิจกรรม</th><th>เวลา</th></tr></thead>
+            <tbody data-log-rows><tr><td colspan="3" class="empty-state">ยังไม่มีรายการกิจกรรม</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-pager" data-logs-pager aria-label="แบ่งหน้าประวัติกิจกรรม"></div>
+      </section>
+    </main>
+
+    <!-- View 4: Settings -->
+    <main class="page-layout" data-view="settings" x-show="page === 'settings'" x-cloak>
+      <header class="page-heading"><p class="eyebrow">ตั้งค่าฟาร์ม</p><h1>ตั้งค่าระบบ</h1><p>กำหนดค่าพื้นฐานและการแจ้งเตือนของฟาร์ม</p></header>
+      <section class="panel" aria-labelledby="settings-title">
+        <div class="panel-heading"><div><p class="eyebrow">บัญชีและระบบ</p><h2 id="settings-title">ข้อมูลระบบ</h2></div></div>
+        <dl class="settings-list">
+          <div><dt>บัญชีที่ลงชื่อเข้าใช้</dt><dd data-user-email>กำลังโหลด...</dd></div>
+          <div><dt>บทบาท</dt><dd data-user-role>-</dd></div>
+          <div><dt>สถานะบัญชี</dt><dd data-user-status>-</dd></div>
+          <div><dt>สถานะ API ของ Cloudflare</dt><dd data-connection-state>กำลังตรวจสอบ...</dd></div>
+          <div><dt>ช่วงดึงข้อมูล</dt><dd>3 วินาที (หยุดเมื่อซ่อนหน้า)</dd></div>
+          <div><dt>สถานะอุปกรณ์ออฟไลน์</dt><dd>ไม่มีข้อมูลเกิน 20 วินาที</dd></div>
+        </dl>
+        <div class="account-actions">
+          <div><p class="eyebrow">บัญชีผู้ใช้</p><p>ออกจากระบบ PSC Farm บนอุปกรณ์นี้</p></div>
+          <button class="button-secondary" type="button" data-action="logout">ออกจากระบบ</button>
+        </div>
+        <form class="targets-form" data-targets-form>
+          <div class="panel-heading targets-heading"><div><p class="eyebrow">ข้อมูลการเพาะปลูก</p><h2>ช่วงค่าเป้าหมาย</h2><p>ค่าเริ่มต้นจากแบบตัวอย่าง ปรับให้ตรงกับพืชและเซนเซอร์ที่ติดตั้ง</p></div></div>
+          <fieldset data-target-fieldset disabled>
+            <div class="form-grid">
+              <div class="range-field"><strong>ค่า pH</strong><label>ต่ำสุด<input name="ph_min" type="number" min="0" max="14" step="0.1" required></label><label>สูงสุด<input name="ph_max" type="number" min="0" max="14" step="0.1" required></label></div>
+              <div class="range-field"><strong>TDS (ppm)</strong><label>ต่ำสุด<input name="tds_min" type="number" min="0" step="1" required></label><label>สูงสุด<input name="tds_max" type="number" min="0" step="1" required></label></div>
+            </div>
+          </fieldset>
+          <div class="form-actions"><button class="button-primary" type="submit" data-save-targets disabled>บันทึกช่วงเป้าหมาย</button></div>
+          <p class="form-message" data-targets-message role="status" aria-live="polite"></p>
+        </form>
+        <p class="settings-note">จัดการข้อมูลเชื่อมต่อและคีย์ลับใน Cloudflare Worker เท่านั้น หน้านี้ไม่แสดงคีย์ลับ</p>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-shell-footer x-show="page === 'settings'" x-cloak>
+      <div class="site-footer-inner">
+        <div class="site-footer-brand">
+          <img src="/assets/site-logo.svg?v=20261202-site-logo" alt="PSC Farm" class="footer-logo">
+        </div>
+        <div class="site-footer-meta">
+          <small>ระบบไฮโดรโปนิกส์อัจฉริยะ · Cloudflare</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- View 5: Login -->
+    <main class="auth-layout" data-view="login" x-show="page === 'login'" x-cloak>
+      <section class="login-card" aria-labelledby="login-title">
+        <header class="login-brand-header">
+          <img src="/assets/site-logo.svg?v=20261202-site-logo" alt="PSC Farm" width="138" height="45">
+        </header>
+        <div class="login-card-body">
+          <div class="login-intro">
+            <h1 id="login-title">เข้าสู่ระบบ</h1>
+            <p>ลงชื่อเข้าใช้เพื่อดูสถานะและจัดการระบบฟาร์ม</p>
+          </div>
+          <div id="google-signin-button" class="google-button-slot" aria-label="ลงชื่อเข้าใช้ด้วย Google"></div>
+          <div class="login-trust-note" data-kind="info">
+            <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+            <p id="login-message" role="status" aria-live="polite">กำลังเชื่อมต่อระบบยืนยันตัวตน</p>
+          </div>
+        </div>
+      </section>
+      <p class="auth-caption">PSC Farm · ระบบไฮโดรโปนิกส์อัจฉริยะ</p>
+    </main>
+  </body>
+</html>

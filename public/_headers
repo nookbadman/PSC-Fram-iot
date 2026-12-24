@@ -1,0 +1,10 @@
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/login
+  Cache-Control: public, max-age=0, must-revalidate
+/users
+  Cache-Control: public, max-age=0, must-revalidate
+/logs
+  Cache-Control: public, max-age=0, must-revalidate
+/settings
+  Cache-Control: public, max-age=0, must-revalidate

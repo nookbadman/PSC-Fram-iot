@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local development and replace with a strong device secret.
+# Never commit .dev.vars or put this secret in wrangler.jsonc.
+DEVICE_TOKEN=replace-with-a-long-random-device-token

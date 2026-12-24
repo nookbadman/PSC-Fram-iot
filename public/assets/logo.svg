@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="blueBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25" />
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#0369A1" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0F9FF" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="50%" stop-color="#4ADE80" />
+      <stop offset="100%" stop-color="#BBF7D0" />
+    </linearGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0C4A6E" flood-opacity="0.4" />
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#blueBgGrad)" />
+  <rect x="17.5" y="17.5" width="477" height="477" rx="110.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3" />
+  <circle cx="256" cy="240" r="210" fill="url(#centerGlow)" />
+  <g filter="url(#dropShadow)">
+    <g fill="none" stroke="url(#textGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 96 276 L 96 168 L 138 168 A 30 30 0 0 1 138 228 L 96 228" />
+      <path d="M 270 183 C 258 168 214 164 206 190 C 198 216 274 214 272 248 C 270 278 216 282 200 262" />
+      <path d="M 402 186 C 386 164 334 164 318 194 C 302 224 306 254 326 268 C 346 282 386 278 402 258" />
+    </g>
+    <path d="M 386 162 C 384 128 412 108 442 110 C 444 140 422 164 386 162 Z" fill="url(#leafGrad)" />
+    <path d="M 392 156 Q 412 138 432 120" fill="none" stroke="#065F46" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round" />
+    <g transform="translate(0, 12)">
+      <line x1="118" y1="336" x2="184" y2="336" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="328" y1="336" x2="394" y2="336" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3.5" stroke-linecap="round" />
+      <text x="256" y="348" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="4" fill="#FFFFFF" text-anchor="middle">farm</text>
+    </g>
+  </g>
+</svg>

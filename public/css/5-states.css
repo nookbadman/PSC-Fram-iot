@@ -1,0 +1,62 @@
+/* Connection and farm health */
+.hero-card[data-state="normal"] {
+  background: linear-gradient(115deg, #042b5e 0%, #0076d6 30%, #0e84e8 50%, #0076d6 70%, #042b5e 100%);
+  background-size: 300% 300%;
+  animation: heroGradientFlow 6s ease-in-out infinite;
+  color: #ffffff;
+}
+.hero-card[data-state="normal"] .hero-status-pill { color: #dcfce7; }
+
+.hero-card[data-state="warning"] {
+  background: linear-gradient(115deg, #78350f 0%, #b45309 30%, #d97706 50%, #b45309 70%, #78350f 100%);
+  background-size: 300% 300%;
+  animation: heroGradientFlow 6s ease-in-out infinite;
+  color: #ffffff;
+}
+.hero-card[data-state="warning"] .hero-status-pill { color: #fef3c7; }
+
+.hero-card[data-state="critical"] {
+  background: linear-gradient(115deg, #410002 0%, #ba1a1a 30%, #dc2626 50%, #ba1a1a 70%, #410002 100%);
+  background-size: 300% 300%;
+  animation: heroGradientFlow 6s ease-in-out infinite;
+  color: #ffffff;
+}
+.hero-card[data-state="critical"] .hero-status-pill { color: #ffdad6; }
+
+.hero-card[data-state="offline"] {
+  background: rgba(74, 85, 104, 0.8);
+  animation: none;
+  box-shadow: none;
+  color: #ffffff;
+}
+.hero-card[data-state="offline"] .hero-main-container { opacity: 0.85; }
+.hero-card[data-state="offline"] .hero-sprout-icon { filter: grayscale(1); opacity: 0.5; }
+.hero-card[data-state="offline"] .hero-description { color: rgba(255, 255, 255, 0.6); }
+.hero-card[data-state="offline"] .hero-meta-item { color: rgba(255, 255, 255, 0.55); }
+.hero-card[data-state="offline"] .hero-updated-value { color: rgba(255, 255, 255, 0.65); font-weight: 500; }
+.hero-card[data-state="offline"] .hero-status-pill { color: rgba(255, 255, 255, 0.55); }
+
+.indicator-dot[data-online="true"] { background: var(--status-normal); box-shadow: 0 0 0 4px var(--status-normal-bg); }
+.indicator-dot[data-online="false"] { background: transparent; outline: 1px solid var(--status-offline-ring); box-shadow: none; }
+
+/* Sensor readings remain clear while status is carried by a compact label. */
+.sensor-card[data-state="normal"] .sensor-status-line { color: var(--status-normal); }
+.sensor-card[data-state="warning"] .sensor-status-line { color: var(--status-warning); }
+.sensor-card[data-state="critical"] { border: 2px solid var(--status-critical); }
+.sensor-card[data-state="critical"] .sensor-label,
+.sensor-card[data-state="critical"] .sensor-status-line { color: var(--status-critical); }
+.sensor-card[data-state="offline"] .sensor-value,
+.sensor-card[data-state="unknown"] .sensor-value { color: var(--color-muted); }
+.sensor-card[data-state="unknown"] .sensor-status-line { color: var(--status-offline); }
+
+.relay-unit[data-pending="true"] .relay-state { color: var(--status-warning); }
+.access-badge[data-role="admin"] { color: var(--color-primary-strong); background: var(--color-primary-soft); }
+.access-badge[data-status="pending"] { color: var(--status-warning); background: var(--status-warning-bg); }
+.access-badge[data-status="ready"] { color: var(--status-normal); background: var(--status-normal-bg); }
+.access-badge[data-status="error"],
+.access-badge[data-status="blocked"] { color: var(--status-critical); background: var(--status-critical-bg); }
+
+@keyframes critical-pulse {
+  0%, 100% { box-shadow: 0 14px 38px rgba(128, 37, 31, 0.17); }
+  50% { box-shadow: 0 14px 46px rgba(185, 61, 55, 0.3); }
+}

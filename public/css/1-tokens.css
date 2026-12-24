@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  --color-ink: #042b5e;
+  --color-muted: #4a5568;
+  --color-canvas: #f4f9ff;
+  --color-surface: #ffffff;
+  --color-surface-soft: #dceeff;
+  --color-primary: #0076d6;
+  --color-primary-strong: #042b5e;
+  --color-primary-soft: #dceeff;
+  --color-disabled-fill: #e5e7eb;
+  --color-disabled-border: #cbd1d9;
+  --color-disabled-text: #667085;
+  --color-accent: #1da1f2;
+  --color-border: #c6ddf3;
+  --status-normal: #0e7c47;
+  --status-normal-bg: #dcfce7;
+  --status-warning: #b45309;
+  --status-warning-bg: #fef3c7;
+  --status-critical: #ba1a1a;
+  --status-critical-bg: #ffdad6;
+  --status-offline: #4a5568;
+  --status-offline-muted: #4a5568;
+  --status-offline-ring: #aab2bb;
+  --status-offline-bg: #f1f3f5;
+  --font-body: "IBM Plex Sans Thai", "Leelawadee UI", sans-serif;
+  --font-mono: "Source Code Pro", Consolas, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --shadow-sm: 0 2px 8px rgba(4, 43, 94, 0.05);
+  --shadow-md: 0 18px 48px rgba(4, 43, 94, 0.09);
+  --transition-fast: 120ms ease-out;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #edf5ff;
+  --color-muted: #b4c6dc;
+  --color-canvas: #101d2e;
+  --color-surface: #172942;
+  --color-surface-soft: #203b5e;
+  --color-primary: #4aaeff;
+  --color-primary-strong: #dceeff;
+  --color-primary-soft: #203b5e;
+  --color-accent: #63c2ff;
+  --color-border: #35506f;
+  --status-normal-bg: #1e3b2d;
+  --status-warning-bg: #47351f;
+  --status-critical-bg: #492827;
+  --status-offline-bg: #263a53;
+  --status-offline-muted: #a3b2c3;
+  --status-offline-ring: #64748b;
+  --color-disabled-fill: #33455c;
+  --color-disabled-border: #52657b;
+  --color-disabled-text: #a3b2c3;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.22);
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "psc-farm-iot-api",
+  "main": "crates/worker/build/index.js",
+  "compatibility_date": "2026-11-26",
+  "build": {
+    "command": "worker-build --release",
+    "cwd": "crates/worker"
+  },
+  "workers_dev": true,
+  "vars": {
+    "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+    "ALLOWED_ORIGINS": "http://localhost:5173,https://your-pages-project.pages.dev"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "FARM_KV",
+      "id": "YOUR_KV_NAMESPACE_ID"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "iot",
+      "database_id": "YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  }
+}

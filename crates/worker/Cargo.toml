@@ -1,0 +1,23 @@
+[package]
+name = "psc-farm-worker"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+psc-farm-shared = { path = "../shared" }
+worker = { version = "0.9.0", features = ["d1"] }
+worker-macros = "0.9.0"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Crypto", "SubtleCrypto", "CryptoKey"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+base64 = "0.22"
+sha2 = "0.10"
+subtle = "2.6"
+url = "2.5"
+futures-util = "0.3"

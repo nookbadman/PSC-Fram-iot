@@ -1,0 +1,21 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.log
+.DS_Store
+
+# Local Cloudflare config with account-specific IDs (use wrangler.example.jsonc as template)
+wrangler.jsonc
+
+# Rust / Worker / WASM build artifacts
+/target/
+crates/worker/build/
+public/pkg/
+
+# PlatformIO build artifacts
+**/.pio/
+
+# Firmware secrets (never commit real tokens or Wi-Fi credentials)
+**/secrets.h
